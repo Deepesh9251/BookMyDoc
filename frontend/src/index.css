@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import "tailwindcss";
+
+
+
+:root{
+    --primary : #000d43;
+}
+/* Not Working as the font is not loading, it is saying you have to move @import statements to top, maybe its a bug, i already moved it to the top, still giving error */
+*{
+    font-family: Outfit, 'sans-serif';
+}
+
+.active hr{
+    @apply block;
+}
+
+::-webkit-scrollbar{
+    @apply hidden;
+}
+
+.grid-auto{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 740px) {
+    .active p{
+        @apply text-white bg-[var(--primary)];
+    }
+}
+
+/* for dummy dark mode */
+/* for usage use as : [var(--primary)] */
+/* *{
+    background-color: black ;
+    color: rgb(255, 255, 255);
+} */
+
