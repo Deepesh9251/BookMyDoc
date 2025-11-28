@@ -1,0 +1,18 @@
+# Node
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+*.env
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.vscode/
+.idea/
+.DS_Store
