@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+
+:root{
+    --primary : #000d43;
+}
+
+
+
+
+/* for dummy dark mode */
+/* for usage use as : [var(--primary)] */
+/* *{
+    background-color: black ;
+    color: rgb(255, 255, 255);
+} */
