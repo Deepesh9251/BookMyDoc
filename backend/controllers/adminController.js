@@ -98,7 +98,7 @@ const addDoctor = async (req, res) => {
 const loginAdmin = async (req, res) => {
 	try {
 		const { email, password } = req.body;
-
+        // console.log(email, password); // for testing
 		if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
 			const token = jwt.sign(email + password, process.env.JWT_SECRET); // this will be used to veriry in authAdmin middleware
 			res.json({success: true, token});
@@ -112,4 +112,17 @@ const loginAdmin = async (req, res) => {
 	}
 };
 
-export {addDoctor, loginAdmin};
+// API to get all doctors list for admin panel
+const allDoctors = async (req, res) => {
+    try {
+        const doctors = await doctorModel.find({}).select("-password");
+        res.json({ success: true, doctors });
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: error.message });
+    }
+};
+
+
+
+export {addDoctor, loginAdmin, allDoctors};

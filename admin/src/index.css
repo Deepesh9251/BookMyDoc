@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Stack+Sans+Notch:wght@200..700&display=swap');
 @import "tailwindcss";
 
 
@@ -5,6 +6,13 @@
     --primary : #000d43;
 }
 
+::-webkit-scrollbar{
+    @apply hidden;   
+}
+
+*{
+    font-family: Outfit, sans-serif;
+}
 
 
 

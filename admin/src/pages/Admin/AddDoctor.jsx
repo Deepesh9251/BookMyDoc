@@ -5,6 +5,8 @@ import { toast } from "react-toastify";
 import axios from "axios";
 
 const AddDoctor = () => {
+    const [showPassword, setShowPassword] = useState(false);
+
     const [docImg, SetDocImg] = useState(false);
     const [name, SetName] = useState("");
     const [email, SetEmail] = useState("");
@@ -120,17 +122,27 @@ const AddDoctor = () => {
                             />
                         </div>
 
-                        <div className="flex-1 flex flex-col gap-1">
+                        <div className="flex-1 flex flex-col gap-1 relative">
                             <p>Doctor Password</p>
+
                             <input
                                 onChange={(e) => SetPassword(e.target.value)}
                                 value={password}
-                                className="border rounded px-3 py-2"
-                                type="password"
+                                className="border rounded px-3 py-2 pr-12"
+                                type={showPassword ? "text" : "password"}
                                 placeholder="Password"
                                 required
                             />
+
+                            <button
+                                type="button"
+                                className="absolute  right-3 top-[38px] text-sm text-[var(--primary)] hover:text-black hover:underline"
+                                onClick={() => setShowPassword(!showPassword)}
+                            >
+                                {showPassword ? "Hide" : "Show"}
+                            </button>
                         </div>
+
 
                         <div className="flex-1 flex flex-col gap-1">
                             <p>Experience</p>
@@ -235,7 +247,7 @@ const AddDoctor = () => {
 
                 <button
                     type="submit"
-                    className="bg-[var(--primary)] px-10 py-3 mt-4 text-white rounded-full"
+                    className="bg-[var(--primary)] hover:bg-blue-300 hover:text-[var(--primary)] px-10 py-3 mt-4 text-white rounded-full transition-all active:scale-95 active:duration-75 active:bg-blue-500"
                 >
                     Add doctor
                 </button>
