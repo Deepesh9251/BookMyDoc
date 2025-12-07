@@ -12,7 +12,7 @@ const authUser = async (req, res, next) => {
 		}
 		const token_decode = jwt.verify(token, process.env.JWT_SECRET);
 		req.userId = token_decode._id;
-        console.log("Authenticated user with ID: ", req.userId, token_decode);
+        // console.log("Authenticated user with ID: ", req.userId, token_decode);
 		next();
 	} catch (error) {
 		console.log(error);
