@@ -10,7 +10,7 @@ function Navbar(props) {
     const navigate = useNavigate();
 
     const [showMenu, setShowMenu] = useState(false);
-    const { token, setToken } = useContext(AppContext);
+    const { token, setToken, userData } = useContext(AppContext);
 
     const logout = () =>{
         setToken(false);
@@ -45,10 +45,10 @@ function Navbar(props) {
             {/* dropdown menu and create account button */}
             <div className="flex items-center gap-4">
                 {
-                    token ?
+                    (token && userData) ?
                         // token exists, it means user is logged in, show profile pic and dropdown menu
                         <div className="flex items-center gap-2 cursor-pointer group relative">
-                            <img className="w-8 rounded-full" src={assets.profile_pic} alt="" />
+                            <img className="w-10 h-10 object-cover rounded-full" src={userData.image} alt="" />
                             <img className="w-2.5" src={assets.dropdown_icon} alt="" />
 
                             <div className={"absolute top-0 right-0 pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block "}>
@@ -64,7 +64,7 @@ function Navbar(props) {
                         <button onClick={() => { navigate('/login'); }} className="cursor-pointer bg-[var(--primary)] text-white px-8 py-3 rounded-full font-light hidden md:block">Sign Up/Login</button>
                 }
                 <img
-                    className="w-6 md:hidden " src={assets.menu_icon}
+                    className="w-6 md:hidden cursor-pointer" src={assets.menu_icon}
                     alt=""
                     onClick={() => { setShowMenu(true) }}
                 />
@@ -76,7 +76,7 @@ function Navbar(props) {
                     <div className="flex items-center justify-between px-5 py-6">
                         <img className="w-36" src={assets.logo} alt="" />
                         <img
-                            className="w-7"
+                            className="w-7 cursor-pointer"
                             onClick={() => setShowMenu(false)}
                             src={assets.cross_icon}
                             alt=""

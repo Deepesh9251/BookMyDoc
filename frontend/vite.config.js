@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-    base: "/BookMyDoc/",
+    base: process.env.NODE_ENV === "production" ? "/BookMyDoc/" : "/",
     plugins: [
         tailwindcss(),
         react()

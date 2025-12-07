@@ -5,9 +5,10 @@ import App from './App.jsx'
 import {BrowserRouter} from "react-router-dom";
 import AppContextProvider from './context/AppContext.jsx';
 
+const basename = import.meta.env.MODE === "production" ? "/BookMyDoc" : "/";
 
 createRoot(document.getElementById('root')).render(
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
     <AppContextProvider>
             <App />
 

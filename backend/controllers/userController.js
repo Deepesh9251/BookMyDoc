@@ -60,7 +60,7 @@ const loginUser = async (req, res) => {
 		const isMatch = await bycrypt.compare(password, user.password);
 
 		if (isMatch) {
-			const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
+			const token = jwt.sign({ _id: user._id }, process.env.JWT_SECRET);
 			res.json({ success: true, token });
 		} else {
 			res.json({ success: false, message: "Invalid credentials" });
@@ -75,8 +75,9 @@ const loginUser = async (req, res) => {
 const getProfile = async (req, res) => {
 	try {
 		const { userId } = req; // in my system req.body dont exixt in authUser, hence i have to use req.userId there
+        console.log("Fetching profile for userId: ", userId);
 		const userData = await userModel.findById(userId).select("-password");
-
+        console.log(userData);
 		res.json({ success: true, user: userData });
 	} catch (error) {
 		console.log(error);
