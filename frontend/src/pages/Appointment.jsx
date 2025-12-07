@@ -105,7 +105,7 @@ function Appointment(props) {
                 <div className="flex flex-col sm:flex-row gap-4">
                     <div>
                         <img
-                            className="bg-[var(--primary)] w-full sm:max-w-72 rounded-lg"
+                            className="bg-[var(--primary)] object-cover max-h-80 w-full sm:max-w-72 rounded-lg"
                             src={docInfo.image}
                             alt=""
                         />

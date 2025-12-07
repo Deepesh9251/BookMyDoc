@@ -65,7 +65,7 @@ const Login = () => {
                         required
                     />
                 </div>
-                <button className="bg-[var(--primary)] cursor-pointer text-white w-full px-4 py-2 rounded-md text-base">
+                <button className="bg-[var(--primary)] active:scale-95 hover:scale-101 active:duration-75 active:bg-blue-500 hover:bg-blue-300 hover:text-[var(--primary)] transition-all cursor-pointer text-white w-full px-4 py-2 rounded-md text-base">
                     Login
                 </button>
                 {state === "Admin" ? (

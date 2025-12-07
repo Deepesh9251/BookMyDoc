@@ -247,7 +247,7 @@ const AddDoctor = () => {
 
                 <button
                     type="submit"
-                    className="bg-[var(--primary)] hover:bg-blue-300 hover:text-[var(--primary)] px-10 py-3 mt-4 text-white rounded-full transition-all active:scale-95 active:duration-75 active:bg-blue-500"
+                    className="bg-[var(--primary)] active:scale-95 hover:scale-105 active:duration-75 active:bg-blue-500 hover:bg-blue-300 hover:text-[var(--primary)] px-10 py-3 mt-4 text-white rounded-full transition-all"
                 >
                     Add doctor
                 </button>

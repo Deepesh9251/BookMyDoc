@@ -17,16 +17,16 @@ const changeAvailability = async (req, res) => {
 	}
 };
 
-// const doctorList = async (req, res) => {
-// 	try {
-// 		const doctors = await doctorModel.find({}).select(["-password", "-email"]);
+const doctorList = async (req, res) => {
+	try {
+		const doctors = await doctorModel.find({}).select(["-password", "-email"]);
 
-// 		res.json({ success: true, doctors });
-// 	} catch (error) {
-// 		console.log(error);
-// 		res.json({ success: false, message: error.message });
-// 	}
-// };
+		res.json({ success: true, doctors });
+	} catch (error) {
+		console.log(error);
+		res.json({ success: false, message: error.message });
+	}
+};
 
 // // API for doctor Login
 // const loginDoctor = async (req, res) => {
@@ -170,7 +170,7 @@ const changeAvailability = async (req, res) => {
 
 export {
 	changeAvailability,
-	// doctorList,
+	doctorList,
 	// loginDoctor,
 	// appointmentsDoctor,
 	// appointmentCancel,

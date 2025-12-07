@@ -1,8 +1,15 @@
 import { useState } from "react";
+import { AppContext } from "../context/AppContext";
+import { useContext } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 
 
 function Login(props) {
+    const navigate = useNavigate();
 
     const [state, setState] = useState("Sign Up");
 
@@ -10,12 +17,51 @@ function Login(props) {
     const [password, setPassword] = useState("");
     const [name, setName] = useState("");
 
+    const { token, backendUrl, setToken} = useContext(AppContext);
+
     const onSubmitHandler = async (event) => {
         event.preventDefault();
-
+        
+        try{
+            if(state === "Sign Up"){
+                const {data} = await axios.post(backendUrl + "/api/user/register", {name, email, password})
+                if(data.success){
+                    localStorage.setItem('token',data.token);
+                    setToken(data.token);
+                    toast.success("Account Created!")
+                    navigate('/');
+                }
+                else{
+                    toast.error(data.message);
+                }
+            }
+            else{
+                const {data} = await axios.post(backendUrl + "/api/user/login", {email, password});
+                
+                if(data.success){
+                    localStorage.setItem('token',data.token);
+                    setToken(data.token);
+                    toast.success("Logged In!")
+                    navigate('/');
+                }
+                else{
+                    toast.error(data.message);
+                }
+            }
+        }
+        catch(error){
+            console.log("Error in user authentication! Error : ", error);
+            toast.error("Error in user authentication!");
+        }
         
     };
 
+    useEffect(() =>{
+        // if token exists, redirect to home page
+        if(token){
+            navigate('/');
+        }
+    }, []);
 
 
     return (

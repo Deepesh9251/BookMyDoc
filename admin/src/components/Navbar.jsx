@@ -32,7 +32,7 @@ const Navbar = () => {
             </div>
             <button
                 onClick={logout}
-                className="bg-[var(--primary)] cursor-pointer text-white text-sm px-10 py-2 rounded-full"
+                className="bg-[var(--primary)] hover:scale-105 active:scale-95 active:duration-75 active:bg-blue-500 hover:bg-blue-300 hover:text-[var(--primary)] transition-all cursor-pointer text-white text-sm px-10 py-2 rounded-full"
             >
                 Logout
             </button>
