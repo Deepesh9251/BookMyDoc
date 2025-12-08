@@ -18,7 +18,8 @@ app.use(cors({
     origin: [
         "http://localhost:5173",
         "http://localhost:5174",
-        "https://bookmydoc-backend-o7b7.onrender.com"
+        "https://bookmydoc-backend-o7b7.onrender.com",
+        "https://book-my-doc-alpha.vercel.app"  // ⭐ Add this
     ],
     credentials: true
 }));
