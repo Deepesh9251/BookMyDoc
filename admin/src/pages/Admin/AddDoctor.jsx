@@ -190,7 +190,7 @@ const AddDoctor = () => {
                                 name=""
                                 id=""
                             >
-                                <option value="General physician">General physician</option>
+                                <option value="General physician">General Physician</option>
                                 <option value="Gynecologist">Gynecologist</option>
                                 <option value="Dermatologist">Dermatologist</option>
                                 <option value="Pediatricians">Pediatricians</option>

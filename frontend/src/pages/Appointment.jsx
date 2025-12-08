@@ -128,7 +128,7 @@ function Appointment(props) {
                 <div className="flex flex-col sm:flex-row gap-4">
                     <div>
                         <img
-                            className="bg-[var(--primary)] object-cover max-h-80 w-full sm:max-w-72 rounded-lg"
+                            className={` bg-[var(--primary)] ${ !docInfo.available ? 'grayscale' : ""} object-cover max-h-80 w-full sm:max-w-72 rounded-lg `}
                             src={docInfo.image}
                             alt=""
                         />
@@ -142,7 +142,7 @@ function Appointment(props) {
                         </p>
                         <div className="flex items-center gap-2 text-sm mt-1 text-gray-600">
                             <p>
-                                {docInfo.degree} - {docInfo.speciality}
+                                {docInfo.degree} - <span className="cursor-pointer" onClick={() => navigate(`/doctors/${docInfo.speciality}`)}>{docInfo.speciality}</span>
                             </p>
                             <button className="py-0.5 px-2 border text-xs rounded-full">
                                 {docInfo.experience}

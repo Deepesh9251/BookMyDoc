@@ -16,10 +16,13 @@ const TopDoctors = () => {
         <div className="w-full grid grid-auto gap-4 pt-5 gap-y-6 px-3 sm:px-0 ">
             {doctors.slice(0,10).map((doctor, index) => (
                 <div onClick={()=>{navigate(`/appointment/${doctor._id} `); scrollTo(0,0);}} className="border border-blue-200 rounded-xl overflow-hidden cursor-pointer hover:translate-y-[-10px] transition-all duration-500" key={index}>
-                    <img className="bg-blue-50 object-cover max-h-32 w-full " src={doctor.image} alt="" />
+                    <img className={`bg-blue-50 ${ !doctor.available ? 'grayscale' : ""} object-cover max-h-32 w-full `} src={doctor.image} alt="" />
                     <div className="p-4">
-                        <div className="flex items-center gap-2 text-sm text-center text-green-500">
-                            <p className="w-2 h-2 bg-green-500 rounded-full"></p><p>Available</p>
+                        <div className= {` flex items-center gap-2 text-sm text-center ${ doctor.available ? 'text-green-500' : 'text-gray-500'} `}>
+                            <p className={`w-2 h-2 ${ doctor.available ? 'bg-green-500' : 'bg-gray-500'} rounded-full`}></p>
+                            <p>
+                                {doctor.available ? "Available" : "Unavailable"}
+                            </p>
                         </div>
                         <p className="text-gray-900 text-lg font-medium">{doctor.name}</p>
                         <p className="text-gray-600 text-sm">{doctor.speciality}</p>

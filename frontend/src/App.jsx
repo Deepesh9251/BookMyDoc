@@ -11,6 +11,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { ToastContainer, toast } from 'react-toastify';
 import { Navigate } from "react-router-dom";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 function App(props) {
     return(
@@ -29,6 +30,8 @@ function App(props) {
                 <Route path="/my-profile" element={<MyProfile />} />
                 <Route path="/my-appointments" element={<MyAppointments />} />
                 <Route path="/appointment/:docId" element={<Appointment />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+
 
                 // for production build with basename /BookMyDoc
                 <Route path="/BookMyDoc" element={<Home />} />
@@ -40,6 +43,8 @@ function App(props) {
                 <Route path="/BookMyDoc/my-profile" element={<MyProfile />} />
                 <Route path="/BookMyDoc/my-appointments" element={<MyAppointments />} />
                 <Route path="/BookMyDoc/appointment/:docId" element={<Appointment />} />
+                <Route path="/BookMyDoc/privacy-policy" element={<PrivacyPolicy />} />
+
 
             </Routes>
             <Footer />

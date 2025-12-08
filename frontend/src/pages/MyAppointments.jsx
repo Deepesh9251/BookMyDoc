@@ -153,19 +153,19 @@ function MyAppointments(props) {
 
 
                         <div className="flex flex-col gap-2 justify-end">
-                            {!item.cancelled &&  item.payment && (
+                            {!item.cancelled &&  item.payment && !item.isCompleted && (
                                 <button className='sm:min-w-48 py-2 text-sm text-center border rounded text-stone-50 bg-indigo-500 hover:bg-indigo-600 transition-all duration-300'>
                                     Paid
                                 </button>
                             )}
-                            {!item.cancelled && !item.payment && !item.completed && (
+                            {!item.cancelled && !item.payment && !item.isCompleted && (
                                 <button 
                                 onClick={() => appointmentRazorpay(item._id)}
                                 className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded hover:bg-[var(--primary)] hover:text-white transition-all duration-300">
                                     Pay Online
                                 </button>
                             )}
-                            {!item.cancelled && !item.completed && (
+                            {!item.cancelled && !item.isCompleted && (
                                 <button
                                     onClick={() => cancelAppointment(item._id)}
                                     className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded hover:bg-red-600 hover:text-white transition-all duration-300"
@@ -173,11 +173,18 @@ function MyAppointments(props) {
                                     Cancel appointment
                                 </button>
                             )}
-                            {item.cancelled && !item.completed && (
-                                <button className="hover:bg-gray-200 text-sm sm:min-w-48 py-2 border border-red-500 rounded text-red-500">
+                            {item.cancelled && !item.isCompleted && (
+                                <button className="hover:bg-pink-50 text-sm sm:min-w-48 py-2 border border-red-500 rounded text-red-500">
                                     Appointment cancelled
                                 </button>
                             )}
+                            {item.isCompleted && (
+                                <button className='text-sm sm:min-w-48 py-2 border border-green-500 rounded text-green-500 hover:bg-green-100 transition-all duration-300'>
+                                    Completed
+                                </button>
+                            )
+
+                            }
                         </div>
                     </div>
                 ))}

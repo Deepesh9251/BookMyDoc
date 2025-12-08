@@ -10,7 +10,9 @@ const Login = () => {
     const [password, setPassword] = useState("");
 
     const { setAToken, backendUrl } = useContext(AdminContext);
-    // const { setDToken } = useContext(DoctorContext);
+    const { setDToken } = useContext(DoctorContext);
+
+    
 
     const onSubmitHandler = async (event) => {
         event.preventDefault(); // stop reloading page
