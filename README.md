@@ -19,8 +19,16 @@ Admins create doctors, users can explore and book doctors, and doctors manage th
 | **Admin Panel** | https://celebrated-biscotti-42cb77.netlify.app |
 | **Backend API** | https://bookmydoc-backend-o7b7.onrender.com |
 
-> 🔐 Admin has a **single email & password** configured in the database / backend.  
+> 🔐 Admin has a **single email & password** configured in the database / backend.
 > 🧑‍⚕️ Doctors **do not sign up themselves** – they are created by the admin and can then log in.
+
+> 🔐 **Admin Access for Demo**
+> Email: admin@mail.com  
+> Password: admin1234
+> (Admin can only manage doctors and appointments)
+> 
+> ⚠️ Demo credentials are for testing only. Please do not misuse.
+ 
 
 ---
 
