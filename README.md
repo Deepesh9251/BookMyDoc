@@ -101,4 +101,39 @@ Admin & Doctor together control doctor availability status.
 
 ---
 
+## 🧩 Tech Stack
+
+### 🎨 Frontend (User & Admin)
+- React.js
+- Vite
+- TailwindCSS
+- Axios
+- React Router DOM
+
+### ⚙️ Backend
+- Node.js
+- Express.js
+- Mongoose
+- JWT Authentication
+- bcrypt (password hashing)
+- multer
+  
+
+### 🗄️ Database & Cloud
+- MongoDB Atlas (Database)
+- Cloudinary (Profile image upload)
+
+### 💳 Payment
+- Razorpay Payment Gateway
+
+### 🌐 Deployment & Hosting
+- Render (Backend)
+- Vercel (User Frontend)
+- Netlify (Admin Frontend)
+- MongoDB Atlas (DB hosting)
+
+### 🔧 Other Tools / Packages
+- dotenv (Environment variables)
+- cors (Cross-origin resource sharing)
+
 
