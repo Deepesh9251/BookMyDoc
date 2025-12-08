@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import { v2 as cloudinary } from "cloudinary";
 import doctorModel from "../models/doctorModel.js";
 import appointmentModel from "../models/appointmentModel.js";
+import razorpay from 'razorpay'
 
 // API to register user
 const registerUser = async (req, res) => {
@@ -75,9 +76,9 @@ const loginUser = async (req, res) => {
 const getProfile = async (req, res) => {
 	try {
 		const { userId } = req; // in my system req.body dont exixt in authUser, hence i have to use req.userId there
-        // console.log("Fetching profile for userId: ", userId);
+		// console.log("Fetching profile for userId: ", userId);
 		const userData = await userModel.findById(userId).select("-password");
-        // console.log(userData);
+		// console.log(userData);
 		res.json({ success: true, user: userData });
 	} catch (error) {
 		console.log(error);
@@ -89,7 +90,7 @@ const getProfile = async (req, res) => {
 const updateProfile = async (req, res) => {
 	try {
 		const { name, phone, address, dob, gender } = req.body;
-        const { userId } = req;
+		const { userId } = req;
 		const imageFile = req.file;
 
 		if (!name || !phone || !dob || !gender) {
@@ -106,7 +107,9 @@ const updateProfile = async (req, res) => {
 
 		if (imageFile) {
 			// upload image to cloudinary
-			const imageUpload = await cloudinary.uploader.upload(imageFile.path, {resource_type: "image"}); 
+			const imageUpload = await cloudinary.uploader.upload(imageFile.path, {
+				resource_type: "image",
+			});
 			const imageURL = imageUpload.secure_url;
 
 			await userModel.findByIdAndUpdate(userId, { image: imageURL });
@@ -123,7 +126,7 @@ const updateProfile = async (req, res) => {
 const bookAppointment = async (req, res) => {
 	try {
 		const { docId, slotDate, slotTime } = req.body;
-        const {userId} = req;
+		const { userId } = req;
 
 		const docData = await doctorModel.findById(docId).select("-password");
 
@@ -177,9 +180,9 @@ const bookAppointment = async (req, res) => {
 const listAppointment = async (req, res) => {
 	try {
 		const { userId } = req;
-        console.log("listing appointments for user Id : ", userId);
+		console.log("listing appointments for user Id : ", userId);
 		const appointments = await appointmentModel.find({ userId });
-        // console.log("appointments: ", appointments);
+		// console.log("appointments: ", appointments);
 		res.json({ success: true, appointments });
 	} catch (error) {
 		console.log(error);
@@ -191,7 +194,7 @@ const listAppointment = async (req, res) => {
 const cancelAppointment = async (req, res) => {
 	try {
 		const { appointmentId } = req.body;
-        const {userId} = req;
+		const { userId } = req;
 
 		const appointmentData = await appointmentModel.findById(appointmentId);
 
@@ -200,21 +203,146 @@ const cancelAppointment = async (req, res) => {
 			return res.json({ success: false, message: "Unauthorized action" });
 		}
 
-		await appointmentModel.findByIdAndUpdate(appointmentId, {cancelled: true,});
+		await appointmentModel.findByIdAndUpdate(appointmentId, {
+			cancelled: true,
+		});
 
 		// releasing doctor slot
 
-		const { docId, slotDate, slotTime } = appointmentData;  
+		const { docId, slotDate, slotTime } = appointmentData;
 
 		const doctorData = await doctorModel.findById(docId);
 
 		let slots_booked = doctorData.slots_booked;
 
-		slots_booked[slotDate] = slots_booked[slotDate].filter((time) => time !== slotTime);
+		slots_booked[slotDate] = slots_booked[slotDate].filter(
+			(time) => time !== slotTime
+		);
 
 		await doctorModel.findByIdAndUpdate(docId, { slots_booked });
 
 		res.json({ success: true, message: "Appointment Cancelled" });
+	} catch (error) {
+		console.log(error);
+		res.json({ success: false, message: error.message });
+	}
+};
+
+
+const razorpayInstance = new razorpay({
+    key_id : process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET,
+
+})
+
+
+
+// API to make payment of appointment using razorpay
+const paymentRazorpay = async (req, res) => {
+	try {
+		const { appointmentId } = req.body;
+		const appointmentData = await appointmentModel.findById(appointmentId);
+
+		if (!appointmentData || appointmentData.cancelled) {
+			return res.json({
+				success: false,
+				message: "Appointment Cancelled or not found",
+			});
+		}
+
+		// creating options for razorpay payment
+		const options = {
+			amount: appointmentData.amount * 100,
+			currency: process.env.CURRENCY,
+			receipt: appointmentId,
+		};
+
+		// creation of an order
+		const order = await razorpayInstance.orders.create(options);
+
+		res.json({ success: true, order });
+	} catch (error) {
+		console.log(error);
+		res.json({ success: false, message: error.message });
+	}
+};
+
+// API to verify payment of razorpay
+const verifyRazorpay = async (req, res) => {
+	try {
+		const { razorpay_order_id } = req.body;
+		const orderInfo = await razorpayInstance.orders.fetch(razorpay_order_id);
+
+        console.log(orderInfo);
+
+		if (orderInfo.status === "paid") {
+			await appointmentModel.findByIdAndUpdate(orderInfo.receipt, {payment: true});
+			res.json({ success: true, message: "Payment Successful" });
+		} else {
+			res.json({ success: false, message: "Payment Failed" });
+		}
+	} catch (error) {
+		console.log(error);
+		res.json({ success: false, message: error.message });
+	}
+};
+
+// API to make payment of appointment using Stripe
+const paymentStripe = async (req, res) => {
+	try {
+		const { appointmentId } = req.body;
+		const { origin } = req.headers;
+
+		const appointmentData = await appointmentModel.findById(appointmentId);
+
+		if (!appointmentData || appointmentData.cancelled) {
+			return res.json({
+				success: false,
+				message: "Appointment Cancelled or not found",
+			});
+		}
+
+		const currency = process.env.CURRENCY.toLocaleLowerCase();
+
+		const line_items = [
+			{
+				price_data: {
+					currency,
+					product_data: {
+						name: "Appointment Fees",
+					},
+					unit_amount: appointmentData.amount * 100,
+				},
+				quantity: 1,
+			},
+		];
+
+		const session = await stripeInstance.checkout.sessions.create({
+			success_url: `${origin}/verify?success=true&appointmentId=${appointmentData._id}`,
+			cancel_url: `${origin}/verify?success=false&appointmentId=${appointmentData._id}`,
+			line_items: line_items,
+			mode: "payment",
+		});
+
+		res.json({ success: true, session_url: session.url });
+	} catch (error) {
+		console.log(error);
+		res.json({ success: false, message: error.message });
+	}
+};
+
+const verifyStripe = async (req, res) => {
+	try {
+		const { appointmentId, success } = req.body;
+
+		if (success === "true") {
+			await appointmentModel.findByIdAndUpdate(appointmentId, {
+				payment: true,
+			});
+			return res.json({ success: true, message: "Payment Successful" });
+		}
+
+		res.json({ success: false, message: "Payment Failed" });
 	} catch (error) {
 		console.log(error);
 		res.json({ success: false, message: error.message });
@@ -229,4 +357,8 @@ export {
 	bookAppointment,
 	listAppointment,
 	cancelAppointment,
+    paymentRazorpay,
+    verifyRazorpay,
+    // paymentStripe,
+    // verifyStripe
 };

@@ -9,7 +9,7 @@ import { toast } from 'react-toastify';
 
 function MyAppointments(props) {
 
-    const { backendUrl, token, getDoctorsData} = useContext(AppContext);  // just for now, using this doctors data, but after backend integration, we will fetch appointments data from backend
+    const { backendUrl, token, getDoctorsData } = useContext(AppContext);  // just for now, using this doctors data, but after backend integration, we will fetch appointments data from backend
     const navigate = useNavigate();
 
     const [appointments, setAppointments] = useState([]);
@@ -53,6 +53,57 @@ function MyAppointments(props) {
             console.log(error);
             toast.error(error.message);
 
+        }
+    }
+
+    const initPay = (order) => {
+        console.log("payment initiated");
+        console.log("order : ", order);
+        const options = {
+            key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+            amount: order.amount,
+            currency: order.currency,
+            name: 'Appointment Payment',
+            description: "Appointment Payment",
+            order_id: order.id,
+            receipt: order.receipt,
+            handler: async (response) => {
+
+                console.log(response)
+
+                try {
+                    const { data } = await axios.post(backendUrl + "/api/user/verify-razorpay", response, { headers: { token } });
+                    if (data.success) {
+                        navigate('/my-appointments')
+                        getUserAppointments()
+                    }
+                } catch (error) {
+                    console.log(error)
+                    toast.error(error.message)
+                }
+            }
+        };
+
+        console.log("got the options object");
+        const rzp = new window.Razorpay(options);
+        rzp.open();
+    };
+
+    // Function to make payment using razorpay
+    const appointmentRazorpay = async (appointmentId) => {
+        try {
+            console.log("apointment started ", appointmentId);
+            const { data } = await axios.post(backendUrl + '/api/user/payment-razorpay', { appointmentId }, { headers: { token } })
+
+            if (data.success) {
+                initPay(data.order)
+                // console.log(data.order);
+            } else {
+                toast.error(data.message)
+            }
+        } catch (error) {
+            console.log(error)
+            toast.error(error.message)
         }
     }
 
@@ -102,12 +153,19 @@ function MyAppointments(props) {
 
 
                         <div className="flex flex-col gap-2 justify-end">
-                            {!item.cancelled && (
-                                <button className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded hover:bg-[var(--primary)] hover:text-white transition-all duration-300">
+                            {!item.cancelled &&  item.payment && (
+                                <button className='sm:min-w-48 py-2 text-sm text-center border rounded text-stone-50 bg-indigo-500 hover:bg-indigo-600 transition-all duration-300'>
+                                    Paid
+                                </button>
+                            )}
+                            {!item.cancelled && !item.payment && !item.completed && (
+                                <button 
+                                onClick={() => appointmentRazorpay(item._id)}
+                                className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded hover:bg-[var(--primary)] hover:text-white transition-all duration-300">
                                     Pay Online
                                 </button>
                             )}
-                            {!item.cancelled && (
+                            {!item.cancelled && !item.completed && (
                                 <button
                                     onClick={() => cancelAppointment(item._id)}
                                     className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded hover:bg-red-600 hover:text-white transition-all duration-300"
@@ -115,16 +173,11 @@ function MyAppointments(props) {
                                     Cancel appointment
                                 </button>
                             )}
-                            {item.cancelled && (
-                                <button className="hover:bg-gray-200 sm:min-w-48 py-2 border border-red-500 rounded text-red-500">
+                            {item.cancelled && !item.completed && (
+                                <button className="hover:bg-gray-200 text-sm sm:min-w-48 py-2 border border-red-500 rounded text-red-500">
                                     Appointment cancelled
                                 </button>
                             )}
-                            {/* {item.isCompleted && (
-                                <button className="sm:min-w-48 py-2 border border-green-500 rounded text-green-500">
-                                    Completed
-                                </button>
-                            )} */}
                         </div>
                     </div>
                 ))}
