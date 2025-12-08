@@ -14,7 +14,14 @@ connectDB();
 connectCloudinary();
 
 // middlewares
-app.use(cors());
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "https://bookmydoc-backend-o7b7.onrender.com"
+    ],
+    credentials: true
+}));
 app.use(express.json());
 
 
