@@ -34,7 +34,7 @@ function App(props) {
 
 
                 // for production build with basename /BookMyDoc
-                <Route path="/BookMyDoc" element={<Home />} />
+                {/* <Route path="/BookMyDoc" element={<Home />} />
                 <Route path="/BookMyDoc/login" element={<Login />} />
                 <Route path="/BookMyDoc/about" element={<About />} />
                 <Route path="/BookMyDoc/contact" element={<Contact />} />
@@ -43,7 +43,7 @@ function App(props) {
                 <Route path="/BookMyDoc/my-profile" element={<MyProfile />} />
                 <Route path="/BookMyDoc/my-appointments" element={<MyAppointments />} />
                 <Route path="/BookMyDoc/appointment/:docId" element={<Appointment />} />
-                <Route path="/BookMyDoc/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/BookMyDoc/privacy-policy" element={<PrivacyPolicy />} /> */}
 
 
             </Routes>
