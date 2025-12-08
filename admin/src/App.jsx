@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import Login from './pages/Login'
 
 import { ToastContainer, toast } from 'react-toastify';
@@ -14,6 +14,7 @@ import DoctorsList from './pages/Admin/DoctorsList';
 const App = () => {
 
     const { aToken } = useContext(AdminContext);
+    
 
     return (
         aToken ? (
