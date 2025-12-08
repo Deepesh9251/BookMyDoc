@@ -19,10 +19,12 @@ app.use(cors({
         "http://localhost:5173",
         "http://localhost:5174",
         "https://bookmydoc-backend-o7b7.onrender.com",
-        "https://book-my-doc-alpha.vercel.app"  // ⭐ Add this
+        "https://book-my-doc-alpha.vercel.app", // frontend
+        "https://celebrated-biscotti-42cb77.netlify.app" // admin
     ],
     credentials: true
 }));
+
 app.use(express.json());
 
 
